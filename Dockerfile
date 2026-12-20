@@ -68,7 +68,10 @@ RUN apt-get update && \
 # Fix up user account
 RUN groupadd -g ${USER_GID} ${USERNAME} && \
     useradd -m -d ${HOME_DIR} -s /bin/bash -u ${USER_UID} -g ${USER_GID} ${USERNAME} && \
-    mkdir -p ${HOME_DIR}/docker_bridge
+    install -d -m 0755 -o ${USER_UID} -g ${USER_GID} \
+        ${HOME_DIR}/docker_bridge ${HOME_DIR}/.pi/agent ${HOME_DIR}/.claude && \
+    test "$(id -u ${USERNAME})" = "${USER_UID}" && \
+    test "$(id -g ${USERNAME})" = "${USER_GID}"
 
 # Node.js 24 LTS from NodeSource (Pi needs >= 22.19, mermaid-cli >= 22.13; floats within 24.x)
 RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - && \
@@ -119,7 +122,8 @@ RUN echo 'export PS1="\u@agent-dev:\w\$ "' > /etc/profile.d/prompt.sh
 COPY --from=ghcr.io/astral-sh/uv:0.12.7 /uv /uvx /usr/local/bin/
 
 # Install pi coding agent
-ARG PI_VERSION=1.4.0
+#ARG PI_VERSION=1.4.0
+ARG PI_VERSION=1.10.0
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@${PI_VERSION}
 
 # Mermaid CLI (mmdc). Renders in headless Chromium; use the distro chromium
@@ -156,4 +160,3 @@ RUN echo 'export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"' >> ~/.bash
 RUN curl -fsSL https://claude.ai/install.sh | bash
 
 CMD ["bash","-lc","exec /bin/bash -l"]
-
