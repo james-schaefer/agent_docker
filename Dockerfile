@@ -58,7 +58,7 @@ RUN apt-get update && \
         gnuplot-nox \
         datamash \
         graphviz \
-        default-jre-headless- && \
+        default-jre-headless && \
     rm -rf /var/lib/apt/lists/* && \
     git lfs install --system --skip-repo && \
     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen && \
@@ -159,3 +159,4 @@ RUN echo 'export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$PATH"' >> ~/.bash
 # Install Claude Code
 RUN curl -fsSL https://claude.ai/install.sh | bash
 
+CMD ["bash","-lc","exec /bin/bash -l"]
