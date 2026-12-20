@@ -8,7 +8,7 @@ CONTAINER_HOME="/home/${USERNAME}"
 
 # Grant local X server access to the container.
 # This is the permissive approach suitable for a trusted local machine.
-xhost +local:docker
+xhost +local:
 
 # Ensure the config dirs exist on the host before they are bind-mounted.
 mkdir -p "${HOST_HOME}/.pi/agent" "${HOST_HOME}/.claude" "${HOST_HOME}/docker_bridge"
@@ -27,4 +27,4 @@ podman run -it \
   localhost/agent-dev
 
 # Revoke access after the container exits
-xhost -local:docker
+xhost -local:

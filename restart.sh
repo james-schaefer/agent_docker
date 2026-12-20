@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Re-grant X server access and restart the existing container.
-xhost +local:docker
+xhost +local:
 
 podman restart agent-dev
 
